@@ -6,8 +6,6 @@
 
 #include "day1.hpp"
 
-namespace {}  // namespace
-
 BOOST_AUTO_TEST_SUITE(day1_suite)
 
 BOOST_AUTO_TEST_CASE(three_most_common) {
