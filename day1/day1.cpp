@@ -1,50 +1,33 @@
 #include "day1.hpp"
 
 #include <algorithm>
+#include <cassert>
+#include <cstddef>
+#include <functional>
+#include <print>
+#include <ranges>
 #include <vector>
+
+namespace {
+
+struct Chunk {
+  int value;
+  size_t length;
+};
+
+}  // namespace
 
 auto day1::three_most_common(std::vector<int> ids)
     -> std::tuple<int, int, int> {
   std::ranges::sort(ids);
-  ids.push_back(0);
-  auto first_streak = 1;
-  auto first = 0;
-  auto second_streak = 1;
-  auto second = 0;
-  auto third_streak = 1;
-  auto third = 0;
-  auto latest = 0;
-  auto streak = 1;
-
-  for (auto id : ids) {
-    //
-    // Compare against last, increment if equal (streak)
-    //
-    if (id == latest) {
-      ++streak;
-      continue;
-    }
-    //
-    // New number, reset streak and see if id is top three
-    //
-    if (streak > first_streak) {
-      third = second;
-      third_streak = second_streak;
-      second = first;
-      second_streak = first_streak;
-      first = latest;
-      first_streak = streak;
-    } else if (streak > second_streak) {
-      third = second;
-      third_streak = second_streak;
-      second = latest;
-      second_streak = streak;
-    } else if (streak > third_streak) {
-      third = latest;
-      third_streak = streak;
-    }
-    streak = 1;
-    latest = id;
+  auto eq_to = std::ranges::equal_to{};
+  auto chunks = ids | std::views::chunk_by(eq_to);
+  auto chunk_vec = std::vector<Chunk>{};
+  for (auto chunk : chunks) {
+    chunk_vec.push_back(Chunk{.value = chunk[0], .length = chunk.size()});
   }
-  return {first, second, third};
+  std::ranges::sort(chunk_vec,
+                    [](auto a, auto b) { return a.length > b.length; });
+  assert(chunk_vec.size() > 2);
+  return {chunk_vec[0].value, chunk_vec[1].value, chunk_vec[2].value};
 }

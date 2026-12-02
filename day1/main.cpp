@@ -1,10 +1,9 @@
-#include "day1.hpp"
-
-#include <algorithm>
 #include <fstream>
 #include <ios>
 #include <print>
 #include <vector>
+
+#include "day1.hpp"
 
 namespace {
 

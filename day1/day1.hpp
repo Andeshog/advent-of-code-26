@@ -8,6 +8,10 @@ namespace day1 {
 
 [[nodiscard]] auto three_most_common(std::vector<int> ids)
     -> std::tuple<int, int, int>;
-}
+
+[[nodiscard]] auto three_least_common(std::vector<int> ids)
+    -> std::tuple<int, int, int>;
+
+}  // namespace day1
 
 #endif
