@@ -31,7 +31,8 @@ auto read_input(const std::string& filename) -> std::vector<int> {
 auto main() -> int {
   const auto filename = std::format("{}/day1/input.txt", workspace);
   const auto input = read_input(filename);
-  auto [first, second, third] = day1::three_most_common(input);
-  auto product = first * second * third;
-  std::println("{}, {}, {}, product: {}", first, second, third, product);
+  auto product_most = day1::n_common_product<3>(input);
+  std::println("Most common -> product: {}", product_most);
+  auto product_least = day1::n_common_product<3, int, std::ranges::less>(input);
+  std::println("Least common -> product: {}", product_least);
 }
