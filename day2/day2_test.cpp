@@ -20,15 +20,33 @@ BOOST_AUTO_TEST_CASE(correct_distance_traveled) {
       TestCase{.commands = "vvvvvv", .expected_distance = 35},
   };
 
-  for (const auto test_case : test_cases) {
+  for (const auto& test_case : test_cases) {
     const auto dist = day2::distance_traveled(test_case.commands);
-    BOOST_TEST(test_case.expected_distance, dist);
+    BOOST_TEST(test_case.expected_distance == dist);
+  }
+}
+
+BOOST_AUTO_TEST_CASE(char_from_distance) {
+  struct TestCase {
+    char current;
+    int distance;
+    char expected;
+  };
+
+  const auto test_cases = std::array{
+      TestCase{.current = 'r', .distance = 6, .expected = 'r'},
+      TestCase{.current = 'o', .distance = 5, .expected = 'r'},
+  };
+
+  for (const auto& tc : test_cases) {
+    BOOST_TEST(day2::char_from_distance(tc.distance, tc.current) ==
+               tc.expected);
   }
 }
 
 BOOST_AUTO_TEST_CASE(correct_distance_traveled_reordered) {
   struct TestCase {
-    std::string_view commands;
+    std::string commands;
     int expected_distance;
   };
 
@@ -39,10 +57,10 @@ BOOST_AUTO_TEST_CASE(correct_distance_traveled_reordered) {
       TestCase{.commands = "roygbvroygbvroygbv", .expected_distance = 103},
   };
 
-  for (const auto test_case : test_cases) {
-    const auto reordered = day2::reorder_commands(test_case.commands);
+  for (const auto& test_case : test_cases) {
+    const auto reordered = day2::reorder_commands(test_case.commands, 'r');
     const auto dist = day2::distance_traveled(reordered);
-    BOOST_TEST(test_case.expected_distance, dist);
+    BOOST_TEST(test_case.expected_distance == dist);
   }
 }
 

@@ -24,6 +24,10 @@ constexpr auto input = std::string_view{
 
 auto main() -> int {
   constexpr auto result = day2::distance_traveled(input);
+  const auto commands_reordered =
+      day2::reorder_commands(std::string{input}, 'r');
+  std::println("{}", commands_reordered);
+  const auto result2 = day2::distance_traveled(commands_reordered);
 
-  std::println("distance = {}", result);
+  std::println("distance = {}, distance reordered = {}", result, result2);
 }
