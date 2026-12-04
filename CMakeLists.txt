@@ -8,3 +8,4 @@ find_package(Boost 1.70 REQUIRED CONFIG COMPONENTS unit_test_framework)
 
 add_subdirectory(day1)
 add_subdirectory(day2)
+add_subdirectory(day3)
