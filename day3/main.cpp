@@ -34,12 +34,6 @@ auto read_input(const std::string& filename) -> std::vector<std::string> {
 auto main() -> int {
   const auto filename = std::format("{}/day3/input.txt", workspace);
   const auto input = read_input(filename);
-  std::println("{}", input);
   const auto squares = day3::find_squares(input);
   std::println("num squares: {}", squares.size());
-  const auto& fs = squares.front();
-  std::println(
-      "square 1 (top left point): \n column: {}\n row_index: {}\n side_length: "
-      "{}",
-      fs.column, fs.row_index, fs.side_length);
 }
