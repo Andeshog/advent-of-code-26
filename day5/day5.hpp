@@ -21,6 +21,8 @@ constexpr auto to_octal(int num) -> int {
   return octal;
 }
 
+auto every_three_step_reachable_number_summed(const std::vector<Op>& ops)
+    -> int;
 auto every_reachable_number_summed(const std::vector<Op>& ops) -> int;
 
 }  // namespace day5
