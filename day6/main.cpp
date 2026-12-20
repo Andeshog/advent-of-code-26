@@ -30,5 +30,6 @@ auto read_input(const std::string& filename) -> std::vector<std::string> {
 auto main() -> int {
   const auto filename = std::format("{}/day6/input.txt", workspace);
   const auto input = read_input(filename);
-  std::println("{}", input);
+  const auto center = day6::find_center(input);
+  std::println("{}", center);
 }
